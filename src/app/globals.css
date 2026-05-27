@@ -1,26 +1,135 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-surface: var(--surface);
+  --color-surface-hover: var(--surface-hover);
+  --color-border: var(--border);
+  
+  --color-matcha: #8eb397;
+  --color-matcha-light: #a8c7af;
+  --color-matcha-dark: #6e9478;
+  
+  --color-indigo: #5c6b9c;
+  --color-indigo-light: #7c8ab8;
+  --color-indigo-dark: #465482;
+  
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-fira-code), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+:root {
+  --background: #faf9f6; /* Warm off-white */
+  --foreground: #2c2c2c; /* Soft charcoal */
+  --surface: #ffffff;
+  --surface-hover: #f3f1eb;
+  --border: #e8e6e1;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #1c1c1e;
+    --foreground: #e5e5ea;
+    --surface: #2c2c2e;
+    --surface-hover: #3a3a3c;
+    --border: #38383a;
+    --color-matcha: #7ba084;
+    --color-indigo: #6e7cb3;
   }
 }
 
 body {
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans);
+}
+
+/* Base transitions for smooth interactive feel */
+* {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+  transition-duration: 150ms;
+}
+
+/* Simple Code Editor Overrides */
+.npm__react-simple-code-editor__textarea {
+  outline: none !important;
+}
+
+/* PrismJS Custom Minimalist Theme */
+code[class*="language-"],
+pre[class*="language-"] {
+  color: var(--foreground);
+  text-shadow: none;
+  font-family: var(--font-mono);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  direction: ltr;
+  text-align: left;
+  white-space: pre;
+  word-spacing: normal;
+  word-break: normal;
+  tab-size: 4;
+  hyphens: none;
+}
+
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #9aa0a6;
+  font-style: italic;
+}
+
+.token.punctuation {
+  color: #8b9298;
+}
+
+.token.namespace {
+  opacity: .7;
+}
+
+.token.property,
+.token.tag,
+.token.boolean,
+.token.number,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: var(--color-indigo);
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: var(--color-matcha-dark);
+}
+
+.token.operator,
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #a67f59;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: var(--color-indigo-dark);
+}
+
+.token.function,
+.token.class-name {
+  color: #bc6b6b;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #e90;
 }
